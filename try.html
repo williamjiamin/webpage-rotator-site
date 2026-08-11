@@ -94,21 +94,24 @@
   </section>
 
   <section>
-    <h2><span class="num">3</span>A real cross-origin YouTube embed</h2>
-    <p>This is the hard one. The player below lives inside a YouTube iframe — a different origin —
-       so page code cannot reach into it. Most rotation extensions do nothing at all here.</p>
+    <h2><span class="num">3</span>A real cross-origin embed</h2>
+    <p>This is the hard one. The player below is served from <code>mdn.github.io</code> — a
+       different origin — so nothing on this page can reach inside it. Most rotation extensions
+       do nothing at all here.</p>
     <div class="media">
-      <iframe width="640" height="360"
-        src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0"
-        title="Big Buck Bunny — Blender Foundation"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
-        allowfullscreen></iframe>
+      <iframe width="640" height="360" title="CC0 sample video on another origin"
+        src="https://mdn.github.io/shared-assets/videos/flower.mp4"></iframe>
     </div>
     <div class="try">
-      Press play, then turn on <b>Rotate videos, incl. embeds</b>. Chrome will ask for site access
-      the first time — that permission is what lets the extension run <i>inside</i> the frame and
+      Press play, then turn on <b>Rotate videos, incl. embeds</b>. Chrome asks for site access the
+      first time — that permission is what lets the extension run <i>inside</i> the frame and
       rotate the real player. Decline it and everything else on this page still works.
     </div>
+    <p class="note">A YouTube <code>&lt;iframe&gt;</code> works exactly the same way, but YouTube
+       increasingly shows a "confirm you're not a bot" screen inside embeds, which has nothing to
+       do with the extension — so this block uses a plain CC0 clip that always plays. To try a
+       real YouTube player, use the watch-page links in block 6; there the video is in the main
+       frame and needs no extra permission at all.</p>
   </section>
 
   <section>
@@ -127,11 +130,13 @@
       into an always-on-top window.
     </div>
     <div class="try">
-      <b>Over anything else</b> (the animated box above): Live Pin asks Chrome to share this tab,
-      then mirrors that rectangle of the <i>screen</i>. Great for watching a chart, a ticker or a
-      call while you work elsewhere on the page — but because it mirrors the screen area rather
-      than the element, scrolling changes what appears inside it. Only videos can be followed
-      around the page; that's a browser limit, not a setting.
+      <b>Over anything else</b> (the animated box above): Live Pin asks Chrome to share this tab
+      once, then mirrors <i>that region of the page</i> — it stays locked to the content you
+      picked, so scrolling doesn't drag other things through it. Scroll far enough that the
+      original region leaves the screen and the panel holds its last frame and says
+      <b>PAUSED · scrolled out of view</b>; scroll back and it's live again. (Nothing can be
+      captured while it's off-screen — the browser only has pixels for what it is actually
+      drawing.)
     </div>
     <div class="try">
       <b>📌 Pin a Region</b> (the other button) freezes a still crop instead — it keeps position
@@ -141,11 +146,13 @@
 
   <section>
     <h2><span class="num">5</span>Images</h2>
-    <p>Three copies of a photo that was, of course, taken sideways.</p>
+    <p>Three copies of the same photo — a real 1200×900 landscape file whose scene was shot
+       sideways. Rotate it and the arrow points up, at its true shape: no stretching, no
+       cropping, nothing to confuse you about the aspect ratio.</p>
     <div class="imgrow">
-      <img src="sideways-photo.jpg" width="260" alt="Sample photo, rotated 90 degrees">
-      <img src="sideways-photo.jpg" width="200" alt="Sample photo, rotated 90 degrees">
-      <img src="sideways-photo.jpg" width="150" alt="Sample photo, rotated 90 degrees">
+      <img src="sideways-photo.jpg" width="300" height="225" alt="Sample photo whose scene is rotated 90 degrees">
+      <img src="sideways-photo.jpg" width="240" height="180" alt="Sample photo whose scene is rotated 90 degrees">
+      <img src="sideways-photo.jpg" width="180" height="135" alt="Sample photo whose scene is rotated 90 degrees">
     </div>
     <div class="try">
       Right-click any of them → <b>Rotate this image 90°</b>. Or popup → <b>🖼 Rotate images +90°</b>
