@@ -4,40 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Webpage Rotator — rotate any webpage, scrolling still works</title>
+  <meta name="description" content="Rotate any webpage, image or video to any angle — and still scroll it. Free Chrome extension, with an optional one-time Pro upgrade.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-           background: #1a1a2e; color: #e0e0e0; min-height: 100vh; padding: 56px 24px; }
-    .wrap { max-width: 640px; margin: 0 auto; }
-    h1 { font-size: 30px; background: linear-gradient(135deg, #e94560, #f5a623);
+           background: #1a1a2e; color: #e0e0e0; min-height: 100vh; padding: 40px 24px 64px;
+           line-height: 1.65; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; margin-bottom: 34px; }
+    nav a { color: #8a8aa3; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: #e94560; }
+    h1 { font-size: 32px; background: linear-gradient(135deg, #e94560, #f5a623);
          -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-    p { color: #99a; line-height: 1.7; margin-bottom: 14px; }
+    .lede { color: #b6b6c8; font-size: 18px; margin-bottom: 18px; }
+    p { color: #99a; margin-bottom: 14px; }
+    h2 { font-size: 18px; color: #ccd; margin: 34px 0 10px; }
     ul { color: #bbc; line-height: 1.9; margin: 0 0 18px 22px; }
+    li b { color: #fff; font-weight: 600; }
     a { color: #e94560; }
-    .cta { display: inline-block; margin: 10px 0 26px; padding: 12px 24px; border-radius: 10px;
+    .cta { display: inline-block; margin: 8px 0 10px; padding: 13px 26px; border-radius: 10px;
            background: linear-gradient(135deg, #e94560, #f5a623); color: #fff; font-weight: 600;
            text-decoration: none; }
-    .foot { margin-top: 40px; font-size: 13px; color: #667; }
+    .sub { font-size: 14px; color: #778; margin-bottom: 26px; }
+    .video { position: relative; padding-bottom: 56.25%; height: 0; margin: 22px 0 8px;
+             border-radius: 12px; overflow: hidden; background: #000; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .price { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+             border-radius: 12px; padding: 18px 20px; margin: 8px 0 6px; }
+    .price b { color: #fff; font-size: 17px; }
+    .foot { margin-top: 44px; font-size: 13px; color: #667; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="try.html">Try it</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://chromewebstore.google.com/detail/kbgnmligkgbfigdjdjdahpgmklejinjn">Chrome Web Store</a>
+    </nav>
+
     <h1>Webpage Rotator</h1>
-    <p>Rotate any webpage 90°, 180°, 270° — or any angle — and actually keep reading it.
-       Scrolling works at every angle. Flip and mirror pages, rotate single images or videos,
-       zoom, and save rotated copies.</p>
-    <p><b style="color:#ccd">Pro</b> ($4.99 once, 7-day free trial): rotate videos inside
-       YouTube/Vimeo embeds, pop the video out into a rotated always-on-top window, pin any
-       region as a floating panel, teleprompter mode (mirror + auto-scroll), and per-site
-       video rules.</p>
+    <p class="lede">Turn any page, image or video to the angle you actually need — and keep
+      reading, scrolling and clicking exactly as before.</p>
+
+    <p>Most rotation extensions break scrolling the moment you turn the page: you see the first
+      screen and can never reach the rest. This one doesn't. A ten-thousand-word article scrolls
+      from top to bottom at every angle.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/MCMWiEKLrI8"
+              title="Webpage Rotator 2.5 demonstration"
+              allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+    </div>
+
     <a class="cta" href="https://chromewebstore.google.com/detail/kbgnmligkgbfigdjdjdahpgmklejinjn">
       Get it on the Chrome Web Store →</a>
+    <div class="sub">Free to install. Works on Chrome and Chromium browsers.</div>
+
+    <h2>Free — everything you'd expect, done right</h2>
     <ul>
-      <li><a href="try.html">Try it &amp; test every feature</a> — live videos, images and a teleprompter script.</li>
-      <li><a href="privacy.html">Privacy policy</a> — nothing is collected, nothing is sent.</li>
-      <li>Support: <a href="mailto:williamjiaminus@gmail.com">williamjiaminus@gmail.com</a></li>
+      <li><b>Rotate 90° / 180° / 270°</b>, or set any custom angle, and nudge by 1° or 15°</li>
+      <li><b>Scrolling keeps working</b> at every angle — arrows, Page Up/Down, Home/End</li>
+      <li><b>Keep desktop layout</b> — turn a page sideways without it collapsing to a column</li>
+      <li><b>Rotate one element</b> — click any image, video or panel and turn just that</li>
+      <li><b>Turbo</b> — pick as many pieces as you like and turn, magnify and drag each on its own</li>
+      <li><b>Lens</b> — a 2–8× magnifier under your cursor</li>
+      <li><b>Rotate every image</b>, main-page video, or iframe on a page at once</li>
+      <li><b>Flip and mirror</b>, save a rotated copy of an image, and remember a rotation per site</li>
+      <li>Keyboard shortcuts, a right-click menu, settings backup, and a privacy-scrubbed
+        diagnostics report</li>
     </ul>
-    <p class="foot">© 2026 RippaX Labs</p>
+
+    <h2>Pro — the things nothing else does</h2>
+    <ul>
+      <li><b>Reading Canvas</b> — turn the page, keep the desktop layout, and keep your place in
+        the text</li>
+      <li><b>Dance Study</b> — loop a phrase of any page video A-to-B, mirrored and slowed</li>
+      <li><b>Horizon Leveler</b> — mark two points on a crooked photo and straighten the page</li>
+      <li><b>Live Pin</b> — drag a box over anything and keep that region on screen, live, while
+        you scroll</li>
+      <li><b>Pin a region</b> as a floating panel you can rotate and save</li>
+      <li><b>Teleprompter mode</b> — mirror a page and auto-scroll it for prompter glass</li>
+      <li><b>Rotate videos inside embeds</b> — the player itself, inside a YouTube or Vimeo frame</li>
+      <li><b>Pop out video, rotated</b>, <b>upright overlay</b>, and <b>saved workspaces</b> per site</li>
+    </ul>
+
+    <div class="price">
+      <b>$7.99 once. Not a subscription.</b>
+      <p style="margin:6px 0 0">Reading Canvas and Dance Study run free for 60 seconds each time,
+        so you can see what they do before deciding. One payment unlocks everything, forever.</p>
+    </div>
+
+    <h2>Where things happen</h2>
+    <p>Page transforms, captures and settings are processed in your browser. Nothing is
+      collected, and there is no server to send anything to — see the
+      <a href="privacy.html">privacy policy</a> for the full detail, including what the
+      diagnostics report does and does not contain.</p>
+
+    <p>Something not working? The <a href="support.html">support page</a> covers the common
+      cases, or email
+      <a href="mailto:williamjiaminus@gmail.com">williamjiaminus@gmail.com</a>.</p>
+
+    <p class="foot">© 2026 RippaX Labs ·
+      <a href="try.html">Try it</a> ·
+      <a href="support.html">Support</a> ·
+      <a href="privacy.html">Privacy</a></p>
   </div>
 </body>
 </html>

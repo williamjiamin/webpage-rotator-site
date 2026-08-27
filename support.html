@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Webpage Rotator</title>
+  <meta name="description" content="Help, common fixes and contact for the Webpage Rotator Chrome extension.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: #1a1a2e; color: #e0e0e0; min-height: 100vh; padding: 40px 24px 64px;
+           line-height: 1.65; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; margin-bottom: 34px; }
+    nav a { color: #8a8aa3; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: #e94560; }
+    h1 { font-size: 28px; background: linear-gradient(135deg, #e94560, #f5a623);
+         -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .lede { color: #b6b6c8; margin-bottom: 26px; }
+    h2 { font-size: 17px; color: #ccd; margin: 30px 0 8px; }
+    h3 { font-size: 15px; color: #fff; margin: 20px 0 4px; font-weight: 600; }
+    p { color: #99a; margin-bottom: 12px; }
+    ul { color: #bbc; line-height: 1.9; margin: 0 0 16px 22px; }
+    a { color: #e94560; }
+    kbd { background: #2a2a44; border: 1px solid #3a3a5c; border-bottom-width: 2px;
+          border-radius: 5px; padding: 1px 6px; font-size: 13px; font-family: ui-monospace,
+          Consolas, monospace; color: #dde; }
+    .box { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+           border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+    .foot { margin-top: 44px; font-size: 13px; color: #667; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="try.html">Try it</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://chromewebstore.google.com/detail/kbgnmligkgbfigdjdjdahpgmklejinjn">Chrome Web Store</a>
+    </nav>
+
+    <h1>Support</h1>
+    <p class="lede">Most problems are one of the five below. If yours isn't, email me — a real
+      person reads it.</p>
+
+    <div class="box">
+      <b style="color:#fff">Email:</b>
+      <a href="mailto:williamjiaminus@gmail.com?subject=Webpage%20Rotator%20support">williamjiaminus@gmail.com</a>
+      <p style="margin:6px 0 0; font-size:14px">Including a <b>diagnostics report</b> makes almost
+        every problem solvable in one reply — see below for what it is and what it leaves out.</p>
+    </div>
+
+    <h2>Common fixes</h2>
+
+    <h3>Nothing happens when I click the button</h3>
+    <p>A tab that was already open <i>before</i> you installed or updated the extension needs one
+      refresh before it can be rotated. Chrome does not inject into existing tabs retroactively.
+      Reload the page and try again.</p>
+
+    <h3>It does nothing on some pages</h3>
+    <p>Chrome blocks every extension on <code>chrome://</code> pages, <code>about:</code> pages,
+      the Chrome Web Store, and PDF viewer pages. That is a browser rule, not a limitation of this
+      extension — no extension can run there. The popup will tell you when you are on such a page.</p>
+
+    <h3>The video inside a YouTube or Vimeo embed won't rotate</h3>
+    <p>Rotating a player <i>inside</i> an embedded frame requires running inside that frame, which
+      needs the optional all-sites permission. Turn on <b>Rotate videos, incl. embeds</b> in the
+      popup and Chrome will ask once. Decline it and the rest of the extension keeps working
+      exactly as before; you can revoke it later in Chrome's extension settings.</p>
+
+    <h3>Live Pin shows the wrong thing, or won't start</h3>
+    <p>When Chrome asks what to share, choose <b>This tab</b>. Picking "Entire screen" or a window
+      cannot be cropped to your region, so the pin is refused rather than quietly mirroring your
+      whole screen.</p>
+    <p>While the pinned area is scrolled off screen — even partly — the panel holds the last full
+      picture and says <b>PAUSED · last frame</b>. That is not a bug: Chrome only draws what is on
+      screen, so there are genuinely no live pixels of an off-screen region to show. Scroll it back
+      and it goes live again. A pinned <i>video</i> keeps playing regardless.</p>
+
+    <h3>My keyboard shortcuts don't work</h3>
+    <p>Chrome assigns extension shortcuts on a first-come basis, so another extension may already
+      hold them. Open <code>chrome://extensions/shortcuts</code> to see and change them. The
+      defaults are <kbd>Alt</kbd>+<kbd>R</kbd> to rotate right,
+      <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> to rotate left, <kbd>Alt</kbd>+<kbd>0</kbd> to
+      reset, and <kbd>Alt</kbd>+<kbd>S</kbd> to pin a region.</p>
+
+    <h2>Pro and payment</h2>
+
+    <h3>What does Pro cost?</h3>
+    <p><b style="color:#fff">$7.99, once.</b> Not a subscription, and there is nothing to cancel.
+      Reading Canvas and Dance Study run free for 60 seconds each time you open them, so you can
+      see them work before you decide.</p>
+
+    <h3>I paid, but a new computer says I'm on the free version</h3>
+    <p>Open the popup and click <b>Restore</b> in the footer, then sign in with the email address
+      you paid with. Your purchase is tied to that address, not to a device.</p>
+
+    <h3>Refunds</h3>
+    <p>Email me. If the extension didn't do what the listing said it would, you get your money
+      back — I would rather refund you than argue about $7.99.</p>
+
+    <h2>The diagnostics report</h2>
+    <p>The popup's <b>Copy diagnostics</b> button copies a short plain-text report to your
+      clipboard. It contains structural facts — extension and Chrome versions, the current angle,
+      window size, how many videos and frames the page has, whether the site's own CSS fights the
+      rotation — and it deliberately excludes the page's address, title, text, form values, links,
+      cookies, your settings, and anything about your account or payment.</p>
+    <p>The site's address is included only if you tick the box, and then only the scheme and host
+      — never the path. The box is off every time the popup opens. You can read the whole report
+      before you paste it; nothing about it is stored or sent anywhere.</p>
+
+    <h2>Reporting a bug well</h2>
+    <ul>
+      <li>What you did, what you expected, what happened instead</li>
+      <li>The site — or "a site like X" if you would rather not say</li>
+      <li>A diagnostics report, if the page allows one</li>
+      <li>Your Chrome version, from <code>chrome://version</code></li>
+    </ul>
+
+    <p class="foot">© 2026 RippaX Labs ·
+      <a href="index.html">Home</a> ·
+      <a href="try.html">Try it</a> ·
+      <a href="privacy.html">Privacy</a></p>
+  </div>
+</body>
+</html>

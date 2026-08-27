@@ -14,39 +14,132 @@
     .date { color: #667; font-size: 13px; margin-bottom: 24px; }
     h2 { font-size: 15px; color: #ccd; margin: 22px 0 8px; }
     p { color: #99a; line-height: 1.7; margin-bottom: 12px; }
+    ul { color: #99a; line-height: 1.7; margin: 0 0 12px 20px; }
+    li { margin-bottom: 6px; }
     a { color: #e94560; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; margin-bottom: 30px; }
+    nav a { color: #8a8aa3; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: #e94560; }
+    code { background: #2a2a44; border-radius: 4px; padding: 1px 5px; font-size: 13px;
+           font-family: ui-monospace, Consolas, monospace; color: #dde; }
+    .foot { margin-top: 44px; font-size: 13px; color: #667; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="try.html">Try it</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://chromewebstore.google.com/detail/kbgnmligkgbfigdjdjdahpgmklejinjn">Chrome Web Store</a>
+    </nav>
+
     <h1>Privacy Policy — Webpage Rotator</h1>
-    <div class="date">Effective 2026-08-09</div>
+    <div class="date">Effective 2026-08-27</div>
 
     <h2>What we collect</h2>
-    <p>Nothing. Webpage Rotator does not collect, store, or transmit any personal data,
-       browsing history, or page content. It makes no analytics or tracking requests.</p>
+    <p>Nothing. Webpage Rotator does not collect, store, sell, or transmit your browsing
+       history, page content, screenshots, screen or video frames, page transforms, saved site
+       rules, saved arrangements, or extension preferences. There is no advertising, no
+       analytics, and no behavioural tracking in the extension, and it has no server to send
+       anything to.</p>
+
+    <h2>What happens on the page</h2>
+    <p>Rotating a page, an image, a video, or a single element is applied locally to the page
+       you are looking at. Nothing about the page is read out or sent anywhere.</p>
+
+    <h2>Screen and video capture</h2>
+    <p>Some features work by mirroring pixels, and they only ever start after you invoke
+       them:</p>
+    <ul>
+      <li><b>Pin a region</b> and <b>save a rotated image</b> capture from the current tab once,
+          after you click. Cropping and image generation happen in your browser. Those pixels
+          are held in memory for the page you are on and are never written into saved rules.</li>
+      <li><b>Lens</b> and <b>Live Pin</b> open a tab or display stream, and where Chrome requires
+          it you choose what to share in Chrome's own sharing prompt. A Live Pin over a
+          compatible page video may instead use that video's local stream directly.</li>
+      <li>We do not record, store, or upload any of those frames. The extension never asks for
+          your camera or microphone, although a tab you choose to share may itself be showing a
+          camera feed.</li>
+      <li>A stream ends when you exit the feature, close its panel, stop sharing through Chrome,
+          or close the page or window.</li>
+    </ul>
 
     <h2>Where your settings live</h2>
-    <p>Rotation preferences (for example, "open this site rotated 90°") are stored locally in
-       your browser using Chrome's storage API. They never leave your device. You can export,
-       import, or delete them at any time from the extension's Settings page, and they are
-       removed when you uninstall the extension.</p>
+    <p>Your preferences, per-site rules, saved arrangements and panel placeholders are stored
+       with <code>chrome.storage.local</code> in the Chrome profile you are using. Webpage
+       Rotator's own settings never use <code>chrome.storage.sync</code>, so they are not copied
+       between computers.</p>
+    <p>One exception, stated plainly: the bundled ExtensionPay library keeps its own account
+       state — whether you have paid, and the related timestamps — in
+       <code>chrome.storage.sync</code>. Chrome may synchronise that between profiles you are
+       signed in to. That is how your purchase follows you to another computer. It contains no
+       page data and no payment details.</p>
+    <p>You can remove individual site rules and saved arrangements from the popup or the
+       Settings page. Uninstalling the extension removes its local storage.</p>
+    <p>Information leaves the extension in exactly two ways, and both require you to ask: a
+       settings file you explicitly export (which excludes ExtensionPay account records), and
+       the diagnostics report below, which only ever reaches your clipboard. Neither is
+       transmitted anywhere.</p>
+
+    <h2>The diagnostics report</h2>
+    <p>The popup's <b>Copy diagnostics</b> button copies a short plain-text report to your
+       clipboard so you can paste it into a bug report. It is produced only when you press that
+       button and it is never sent anywhere.</p>
+    <p>It contains extension and page-structure facts: extension and Chrome versions, whether
+       the page is rotated and by how much, flip and scale settings, window size and pixel
+       ratio, which element scrolls, the overflow styles of the page, a rounded page height,
+       how many videos, frames, images and canvases the page has, whether the site's own CSS
+       conflicts with rotation, whether optional site access is granted, and a one-word code
+       for the most recent error.</p>
+    <p>It deliberately does <b>not</b> contain the page's address, title, text, form values,
+       class names, selectors, links, cookies, your settings or site rules, any stored value,
+       any error message text, screen or camera frames, or your account, email or payment
+       information. Counts are capped and the height is rounded so the report cannot describe
+       one specific document.</p>
+    <p>The report includes the site's address only if you tick "Include this site's address",
+       and then only the scheme and host — never the path, query, or fragment, and only for
+       <code>http</code> and <code>https</code> pages. That checkbox is off every time the popup
+       opens and is never remembered, so you consent once per report rather than once forever.
+       You can read and edit the report before pasting it anywhere. Nothing about it is
+       stored.</p>
 
     <h2>Permissions</h2>
-    <p>The extension runs only on the page you invoke it on (activeTab). The optional
-       all-sites permission is requested at runtime only if you enable rotating embedded
-       videos or per-site auto-rotation, because those must run inside video frames or before
-       you click. It is used solely to apply rotations; no data is read off any page.</p>
+    <p>The extension acts on the page you invoke it on, using <code>activeTab</code> and
+       <code>scripting</code> after a click, a menu item, or a keyboard shortcut. The broad
+       all-sites permission is optional, is not granted at install, and is requested only when
+       you turn on rotating videos inside embeds or automatic per-site rules — those have to run
+       inside video frames, or before you click. You can decline it, or revoke it later in
+       Chrome's extension settings.</p>
 
     <h2>Payments</h2>
-    <p>The optional Pro upgrade is processed by <a href="https://extensionpay.com">ExtensionPay</a>
-       and Stripe. Payment details go directly to Stripe; this extension never sees or stores
-       your card information. ExtensionPay's own
-       <a href="https://extensionpay.com/privacy">privacy policy</a> covers the checkout.</p>
+    <p>Pro is a single one-time purchase, handled by
+       <a href="https://extensionpay.com">ExtensionPay</a> with
+       <a href="https://stripe.com">Stripe</a>. ExtensionPay may process an installation
+       identifier and your Pro account, email, or entitlement information under its own policy.
+       If you buy Pro, Stripe processes the payment and transaction information. Webpage Rotator
+       never sees or stores your card details.</p>
+    <p>Those services control their own processing — see the
+       <a href="https://extensionpay.com/privacy">ExtensionPay privacy policy</a> and the
+       <a href="https://stripe.com/privacy">Stripe privacy policy</a>. Requests about your
+       account or a transaction have to go to the service that holds that information.</p>
 
-    <h2>Changes & contact</h2>
-    <p>If this policy ever changes, the new version will be posted at this address. Questions:
+    <h2>Your controls</h2>
+    <p>Delete local rules and arrangements from the popup or Settings; uninstall to remove local
+       storage; revoke optional site access in Chrome; stop an active stream from the feature
+       itself or from Chrome's sharing controls; and copy a diagnostics report with or without
+       your address, reading it before you paste it.</p>
+
+    <h2>Changes &amp; contact</h2>
+    <p>If this policy changes, the new version is posted at this address and the effective date
+       above is updated. Questions:
        <a href="mailto:williamjiaminus@gmail.com">williamjiaminus@gmail.com</a>.</p>
+
+    <p class="foot">© 2026 RippaX Labs ·
+      <a href="index.html">Home</a> ·
+      <a href="try.html">Try it</a> ·
+      <a href="support.html">Support</a></p>
   </div>
 </body>
 </html>
