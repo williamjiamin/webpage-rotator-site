@@ -36,7 +36,7 @@
     </nav>
 
     <h1>Privacy Policy — Webpage Rotator</h1>
-    <div class="date">Effective 2026-08-27</div>
+    <div class="date">Effective 2026-12-11</div>
 
     <h2>What we collect</h2>
     <p>Nothing. Webpage Rotator does not collect, store, sell, or transmit your browsing
@@ -71,17 +71,21 @@
        with <code>chrome.storage.local</code> in the Chrome profile you are using. Webpage
        Rotator's own settings never use <code>chrome.storage.sync</code>, so they are not copied
        between computers.</p>
-    <p>One exception, stated plainly: the bundled ExtensionPay library keeps its own account
-       state — whether you have paid, and the related timestamps — in
-       <code>chrome.storage.sync</code>. Chrome may synchronise that between profiles you are
-       signed in to. That is how your purchase follows you to another computer. It contains no
-       page data and no payment details.</p>
+    <p>One exception, stated plainly: the bundled ExtensionPay library separately keeps its install key and account record
+       (paid status, timestamps and, after a purchase or restore, the account email) in
+       <code>chrome.storage.sync</code>, which Chrome may synchronize between profiles you are signed in to.
+       That is how your purchase follows you to another computer. It contains no page data and no card details.</p>
     <p>You can remove individual site rules and saved arrangements from the popup or the
        Settings page. Uninstalling the extension removes its local storage.</p>
     <p>Information leaves the extension in exactly two ways, and both require you to ask: a
        settings file you explicitly export (which excludes ExtensionPay account records), and
        the diagnostics report below, which only ever reaches your clipboard. Neither is
        transmitted anywhere.</p>
+
+    <p>Named practice settings and loop bookmarks are saved locally. A loop is linked to a digest of its page
+       address and includes its name, start and end times, speed and mirror setting. These records are not sent
+       to a server. The Delete button beside the saved item removes it. The free workspace preview is held in
+       the page, not saved to disk. Dismissing the upgrade banner stores its expiry date locally.</p>
 
     <h2>The diagnostics report</h2>
     <p>The popup's <b>Copy diagnostics</b> button copies a short plain-text report to your
@@ -130,6 +134,17 @@
        storage; revoke optional site access in Chrome; stop an active stream from the feature
        itself or from Chrome's sharing controls; and copy a diagnostics report with or without
        your address, reading it before you paste it.</p>
+
+    <h2>Chrome Web Store Limited Use</h2>
+    <p>The use of information received from Chrome extension APIs adheres to the Chrome Web Store User Data
+       Policy, including the Limited Use requirements. Information is used only to provide Webpage Rotator's
+       single purpose of reorienting the pages you view. It is not sold, not transferred to third parties except
+       the payment services above when you choose to buy or restore Pro, not used for advertising, and not used
+       to determine creditworthiness or for lending.</p>
+    <p>Named practice settings and loop bookmarks are saved locally. A loop is linked to a digest of its page
+       address and includes its name, start and end times, speed and mirror setting. These records are not sent
+       to a server. The Delete button beside the saved item removes it. The free workspace preview is held in
+       the page, not saved to disk. Dismissing the upgrade banner stores its expiry date locally.</p>
 
     <h2>Changes &amp; contact</h2>
     <p>If this policy changes, the new version is posted at this address and the effective date
