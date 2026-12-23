@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Rotate a Web Page 90° in Chrome (and Still Scroll It)</title>
+  <meta name="description" content="Chrome has no rotate button for web pages. Four ways that work, which one fits your case, and a tested fix for the code trick that cuts pages off.">
+  <link rel="canonical" href="https://williamjiamin.github.io/webpage-rotator-site/rotate-chrome-page.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Rotate a Web Page 90° in Chrome (and Still Scroll It)">
+  <meta property="og:description" content="Four ways that work, and which one fits your case.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Rotate a Web Page 90° in Chrome (and Still Scroll It)","datePublished":"2026-12-22","inLanguage":"en","author":{"@type":"Organization","name":"RippaX Labs","url":"https://rippaxlabs.com/"},"mainEntityOfPage":"https://williamjiamin.github.io/webpage-rotator-site/rotate-chrome-page.html"}</script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: #1a1a2e; color: #e0e0e0; padding: 40px 24px 64px; line-height: 1.65; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; margin-bottom: 34px; }
+    nav a { color: #a3a3ba; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: #ff7a90; }
+    h1 { font-size: 32px; line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    h2 { font-size: 21px; color: #fff; margin: 38px 0 10px; }
+    p, li, td, th { color: #c4c4d4; }
+    p { margin-bottom: 14px; }
+    ul, ol { margin: 0 0 16px 22px; }
+    li { margin-bottom: 6px; }
+    b, th { color: #fff; font-weight: 600; }
+    a { color: #ff7a90; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0;
+             border-bottom: 1px solid rgba(255,255,255,.14); }
+    pre { background: #10101d; border: 1px solid rgba(255,255,255,.14); border-radius: 10px;
+          padding: 14px 16px; overflow-x: auto; margin: 14px 0; font: 14px/1.6 ui-monospace, Consolas, monospace; }
+    kbd { background: rgba(255,255,255,.12); border-radius: 5px; padding: 1px 7px; font: 13px ui-monospace, monospace; }
+    .short { background: rgba(255,255,255,.06); border-radius: 12px; padding: 16px 18px; }
+    .cta { display: inline-block; margin: 8px 0 10px; padding: 13px 26px; border-radius: 10px;
+           background: #c92f49; color: #fff; font-weight: 600; text-decoration: none; }
+    .foot { margin-top: 44px; font-size: 13px; color: #9a9ab0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rotate-chrome-page.html" aria-current="page">Guide</a>
+      <a href="try.html">Try it</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+
+    <h1>How to rotate a web page 90° in Chrome, and still scroll it</h1>
+    <p class="short"><b>The short answer:</b> Chrome has no rotate button for web pages. If your
+      <b>monitor</b> is turned, rotate the whole screen in your system settings. If it's a
+      <b>PDF</b>, Chrome's own viewer has a rotate button. If you want <b>one page</b> turned and
+      the rest left alone, use an extension, or paste the code below for a one-off.</p>
+
+    <table>
+      <tr><th>Your case</th><th>Best way</th><th>Cost</th></tr>
+      <tr><td>The monitor or wall screen stands on its side</td><td>1. Turn the whole screen</td><td>Free, built in</td></tr>
+      <tr><td>A PDF opened sideways</td><td>2. The PDF viewer's button</td><td>Free, built in</td></tr>
+      <tr><td>One page, once</td><td>3. Paste one piece of code</td><td>Free</td></tr>
+      <tr><td>Pages or videos you turn often, or a site that should always open turned</td><td>4. An extension</td><td>Free for this</td></tr>
+    </table>
+
+    <h2>1. Turn the whole screen</h2>
+    <p>This is the right fix when the screen itself is mounted sideways. Every program turns, not only Chrome.</p>
+    <ul>
+      <li><b>Windows:</b> Start › Settings › System › Display › <b>Display orientation</b>
+        (<a href="https://support.microsoft.com/en-us/windows/change-your-screen-resolution-and-layout-in-windows-5effefe3-2eac-e306-0b5d-2073b765876b">Microsoft's page</a>)</li>
+      <li><b>Chromebook:</b> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + the rotate or refresh key
+        (<a href="https://support.google.com/chromebook/answer/183101">Google's list of shortcuts</a>)</li>
+      <li><b>Mac:</b> Apple menu › System Settings › Displays › <b>Rotation</b>, if your display allows it
+        (<a href="https://support.apple.com/guide/mac-help/rotate-the-image-on-your-display-mh11534/mac">Apple's page</a>)</li>
+    </ul>
+
+    <h2>2. Turn a PDF</h2>
+    <p>Open the PDF in Chrome and click the rotate button in the bar at the top. It only changes
+      what you see. The file itself stays as it was, so
+      <a href="https://www.adobe.com/acrobat/hub/how-to-rotate-pdf-pc.html">you need a PDF tool to save it turned</a>.</p>
+
+    <h2>3. Turn one page with code</h2>
+    <p>The usual tip is one line, <code>document.body.style.transform = 'rotate(90deg)'</code>. It turns
+      the page around its middle and pushes much of a long page out of reach. We tried it on a long
+      Wikipedia article on 22 December 2026: of its 18 full paragraphs, <b>only 5 could still be
+      scrolled to</b>. With the version below, all 18 could.</p>
+    <ol>
+      <li>Press <kbd>F12</kbd> and open the <b>Console</b> tab.</li>
+      <li>Paste this and press Enter. Chrome may first ask you to type <i>allow pasting</i>.</li>
+    </ol>
+<pre><code>document.body.style.cssText += `;position:absolute; top:0; left:0; margin:0;
+  width:100vh; transform-origin:0 0; transform:rotate(90deg) translateY(-100%)`;
+scrollTo(document.documentElement.scrollWidth, 0);</code></pre>
+    <p>The top of the page is now on the right, and you scroll <b>sideways</b> to read on. Reload to
+      undo it. Two limits: menus that stick to the screen may land in odd places, and you have to
+      paste it again on every page. Only paste code you understand; this piece changes the page's
+      style and nothing else.</p>
+
+    <h2>4. Turn pages with an extension</h2>
+    <p><b>Webpage Rotator is our own extension</b>, so weigh this part accordingly. It does the turning
+      and keeps normal scrolling: <kbd>↑</kbd> <kbd>↓</kbd>, Page Up and Page Down work at any angle.</p>
+    <ul>
+      <li><kbd>Alt</kbd> + <kbd>R</kbd> turns right, <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> left,
+        <kbd>Alt</kbd> + <kbd>0</kbd> puts it back.</li>
+      <li>It can remember the angle for a site and turn it again on your next visit.</li>
+      <li>It can turn just one picture, or the video on a YouTube watch page, and leave the rest upright.</li>
+    </ul>
+    <p>All of that is free. An optional upgrade, $7.99 once, adds things such as videos embedded in
+      other sites, floating panels and saved layouts. You don't need it to turn a page.</p>
+    <p>No extension can change Chrome's own pages, such as settings and the Web Store.</p>
+
+    <h2>Next step</h2>
+    <p>Install it, open any long article and press <kbd>Alt</kbd> + <kbd>R</kbd>. If you can reach the last line, it works for you.</p>
+    <a class="cta" href="https://chromewebstore.google.com/detail/kbgnmligkgbfigdjdjdahpgmklejinjn">Add Webpage Rotator to Chrome, free</a>
+
+    <p class="foot">© 2026 RippaX Labs · <a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+  </div>
+</body>
+</html>
